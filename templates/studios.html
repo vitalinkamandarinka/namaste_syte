@@ -1,0 +1,40 @@
+{# Страница поиска студий.
+   Запросы к API 2ГИС и вывод карточек находятся в static/js/studios.js. #}
+{% extends "base.html" %}
+
+{# Заголовок вкладки браузера #}
+{% block title %}Поиск студий йоги | NAMASTE{% endblock %}
+
+{% block content %}
+<!-- ==================== СТРАНИЦА «СТУДИИ» ==================== -->
+<section class="section">
+    <h2 class="section-title">Найдите студию йоги в своём городе</h2>
+
+    <!-- Пояснение под заголовком -->
+    <p class="section-lead">
+        Введите название города, и мы покажем студии из базы 2ГИС.
+    </p>
+
+    <!-- Форма поиска.
+         Форма сама понимает нажатие Enter: оно отправляет её так же,
+         как нажатие на кнопку «Найти». Обработчик находится в studios.js. -->
+    <form id="city-search-form" class="studio-search">
+        <!-- Поле для названия города.
+             id нужен, чтобы JavaScript мог найти это поле.
+             placeholder — подсказка, которая видна, пока поле пустое.
+             Стили поля и кнопки заданы в CSS через .studio-search input
+             и .studio-search button. -->
+        <input
+            type="text"
+            id="city-input"
+            placeholder="Например: Москва, Казань, Сочи">
+        <button type="submit" id="search-city-btn" class="btn btn-primary">Найти</button>
+    </form>
+
+    <!-- Сюда JavaScript выводит сообщение только при успешном поиске. -->
+    <p id="status-message" class="studio-status"></p>
+
+    <!-- Пустой контейнер. JavaScript добавит сюда карточки найденных студий. -->
+    <div id="studios-list" class="studio-grid"></div>
+</section>
+{% endblock %}

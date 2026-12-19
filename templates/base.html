@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Кодировка: браузер поймёт русские буквы -->
+    <meta charset="UTF-8">
+
+    <!-- Адаптивность: ширина страницы будет равна ширине экрана устройства -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Заголовок вкладки браузера.
+         Дочерние страницы могут заменить его своим текстом:
+         для этого они заполняют блок title. -->
+    <title>{% block title %}{% endblock %}</title>
+
+    <!-- Шрифты с Google Fonts:
+         Cormorant Garamond — для заголовков,
+         Montserrat — для основного текста. -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Наш файл стилей.-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- ==================== ШАПКА САЙТА ==================== -->
+    <!-- Здесь находятся логотип и меню. Шапка повторяется на всех страницах,
+         потому что она записана в общем шаблоне base.html. -->
+    <header class="header">
+        <nav class="nav">
+            <!-- Логотип. При клике открывается главная страница (адрес /). -->
+            <a href="/" class="logo">NAMASTE</a>
+
+            <!-- Список ссылок на разделы сайта. -->
+            <ul class="nav-list">
+                <li><a href="/theory">Теория</a></li>
+                <li><a href="/practice">Практика</a></li>
+                <li><a href="/studios">Студии</a></li>
+                <li><a href="/breathing">Дыхание</a></li>
+                <li><a href="/mindset">Mindset</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ==================== ОСНОВНОЕ СОДЕРЖИМОЕ ==================== -->
+    <!-- Каждая дочерняя страница (index.html, theory.html и т.д.)
+         вставляет свой код в блок content. -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ==================== СКРИПТЫ ==================== -->
+    <!-- Скрипты стоят в конце body: к этому моменту HTML уже загружен.
+         main.js отвечает за дыхание, studios.js — за поиск студий.
+         На страницах, где нужных элементов нет, скрипты ничего не делают. -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/studios.js') }}"></script>
+</body>
+</html>

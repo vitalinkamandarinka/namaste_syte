@@ -1,0 +1,730 @@
+/* ==========================================================================
+   style.css — стили сайта NAMASTE
+
+   Файл разделён на части:
+   1. Переменные
+   2. Сброс и базовые стили
+   3. Шапка и меню
+   4. Первый экран главной страницы
+   5. Кнопки
+   6. Секции и карточки
+   7. Страница «Теория»
+   8. Страница «Дыхание»
+   9. Страница «Практика»
+   10. Страница «Студии»
+   11. Страница «Mindset»
+   12. Адаптивность (телефоны и планшеты)
+
+   Перед каждым блоком написано, что он делает.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. Переменные
+
+   :root — это корневой элемент страницы (html).
+   Здесь мы один раз записываем цвета и шрифты, которые используются
+   в разных местах файла. Потом их можно подставить через var(--имя).
+   Например, color: var(--text) означает «взять цвет из --text».
+   -------------------------------------------------------------------------- */
+:root {
+    /* Цвета */
+    --primary: #e84393;      /* розовый — цвет увеличивающегося квадрата */
+    --tiffany: #00cec9;      /* бирюзовый — основной цвет сайта */
+    --tiffany-dark: #00b3af; /* тёмный бирюзовый — при наведении на кнопку */
+    --bg: #f8faf9;           /* светлый фон страницы */
+    --surface: #ffffff;      /* белый фон карточек и кнопок */
+    --text: #2d3436;         /* основной цвет текста */
+    --muted: #636e72;        /* серый цвет для менее важного текста */
+    --border: #ececec;       /* цвет тонкой линии под шапкой */
+
+    /* Шрифты */
+    --font-heading: 'Cormorant Garamond', serif; /* шрифт заголовков */
+    --font-main: 'Montserrat', sans-serif;       /* шрифт обычного текста */
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Сброс и базовые стили
+   -------------------------------------------------------------------------- */
+
+/* Убираем отступы, которые браузер добавляет сам.
+   box-sizing: border-box — ширина элемента включает border и padding,
+   поэтому блоки не «разъезжаются» при добавлении отступов. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Основные настройки текста на всём сайте */
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6; /* расстояние между строками текста */
+}
+
+/* Заголовки h1 и h2 */
+h1,
+h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+/* Картинки не должны вылезать за пределы своего блока */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Шапка и меню
+   -------------------------------------------------------------------------- */
+
+/* Шапка остаётся вверху страницы при прокрутке.
+   position: sticky + top: 0 «приклеивают» её к верхнему краю. */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* шапка должна быть выше остальных блоков */
+    background-color: #fdfbf7;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Контейнер шапки.
+   display: flex ставит логотип и меню в одну строку. */
+.nav {
+    display: flex;
+    justify-content: space-between; /* логотип слева, меню справа */
+    align-items: center;            /* выравнивание по вертикали */
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;                 /* центрируем контейнер */
+    padding: 1rem 2rem;
+}
+
+/* Логотип — это ссылка, поэтому убираем подчёркивание. */
+.logo {
+    color: var(--text);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px; /* расстояние между буквами */
+    text-decoration: none;
+}
+
+/* Меню: display: flex выстраивает пункты в ряд. */
+.nav-list {
+    display: flex;
+    gap: 2rem;
+    list-style: none; /* убираем точки-маркеры списка */
+}
+
+/* Ссылки в меню */
+.nav-list a {
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s; /* цвет меняется плавно за 0,3 секунды */
+}
+
+/* Цвет ссылки при наведении курсора */
+.nav-list a:hover {
+    color: var(--tiffany);
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Первый экран главной страницы (Hero)
+   -------------------------------------------------------------------------- */
+.hero {
+    display: flex;
+    flex-direction: column;  /* заголовок, тексты и кнопки идут сверху вниз */
+    align-items: center;     /* содержимое по центру по горизонтали */
+    justify-content: center; /* содержимое по центру по вертикали */
+    min-height: 90vh;        /* высота не меньше 90% высоты экрана */
+    padding: 4rem 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, var(--bg) 0%, #e0f2f1 100%);
+}
+
+/* Главный заголовок */
+.hero-title {
+    margin-bottom: 1.5rem;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Абзацы под заголовком */
+.hero-subtitle {
+    max-width: 600px;
+    margin: 0 auto 1.5rem; /* 0 сверху, auto по бокам (центрирование), 1.5rem снизу */
+    color: var(--muted);
+    font-size: 1.2rem;
+}
+
+/* Второй абзац идёт сразу после первого (соседний элемент +).
+   Делаем его жирнее и добавляем больший отступ снизу. */
+.hero-subtitle + .hero-subtitle {
+    margin-bottom: 3rem;
+    font-weight: 600;
+}
+
+/* Контейнер кнопок. flex ставит кнопки в ряд с отступом. */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;         /* на узком экране кнопки переносятся на новую строку */
+    justify-content: center;
+    gap: 1rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Кнопки
+   -------------------------------------------------------------------------- */
+
+/* Общий вид кнопки.
+   Это может быть ссылка <a> или кнопка <button> — стиль один и тот же. */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s; /* плавно меняем цвет и положение при наведении */
+}
+
+/* Основная (залитая) кнопка */
+.btn-primary {
+    background-color: var(--tiffany);
+    border-color: var(--tiffany);
+    color: var(--surface);
+}
+
+/* Основная кнопка при наведении: чуть темнее и чуть выше */
+.btn-primary:hover {
+    background-color: var(--tiffany-dark);
+    border-color: var(--tiffany-dark);
+    transform: translateY(-2px);
+}
+
+/* Контурная кнопка: прозрачный фон и цветная рамка */
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--tiffany);
+    color: var(--tiffany);
+}
+
+/* Контурная кнопка при наведении: становится залитой */
+.btn-outline:hover {
+    background-color: var(--tiffany);
+    color: var(--surface);
+    transform: translateY(-2px);
+}
+
+/* Неактивная кнопка. Она бывает неактивной, пока идёт поиск студий. */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Секции и карточки
+   -------------------------------------------------------------------------- */
+
+/* Общий контейнер для содержимого страницы.
+   max-width ограничивает ширину, margin: 0 auto центрирует,
+   padding добавляет внутренние отступы. */
+.section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+}
+
+/* Заголовок раздела */
+.section-title {
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+/* Заголовок отдельной страницы (используется на страницах «Теория» и «Дыхание»). */
+.page-title {
+    margin-bottom: 0.5rem;
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+/* Вводный текст под заголовком страницы или раздела.
+   max-width делает строку короче, чтобы текст было удобнее читать. */
+.section-lead {
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Сетка карточек.
+   repeat(auto-fit, minmax(300px, 1fr)) означает:
+   «делай столько колонок, сколько помещается, но не уже 300px». */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* Обычная карточка */
+.card {
+    padding: 2rem;
+    background-color: var(--surface);
+    border: 1px solid transparent;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+}
+
+/* Карточка при наведении: поднимается вверх и получает цветную рамку */
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--tiffany);
+    box-shadow: 0 15px 40px rgba(0, 206, 201, 0.2);
+}
+
+/* Заголовок внутри карточки */
+.card h3 {
+    margin-bottom: 1rem;
+    color: var(--tiffany);
+    font-size: 1.5rem;
+}
+
+/* Ссылки внутри карточек */
+.card a {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--tiffany);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Страница «Теория»
+   -------------------------------------------------------------------------- */
+
+/* Фон и внешние отступы всей страницы */
+.theory-section {
+    min-height: 80vh;
+    padding: 5rem 2rem;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%);
+}
+
+/* Внутренний контейнер: ограничивает ширину и центрирует содержимое */
+.theory-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Карточки ступеней идут друг под другом.
+   grid с одной колонкой: каждая карточка занимает всю ширину. */
+.theory-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+/* Карточка одной ступени.
+   border-left рисует цветную полосу только слева. */
+.theory-card {
+    padding: 2rem;
+    background-color: var(--surface);
+    border-left: 5px solid var(--tiffany);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    transition: 0.3s;
+}
+
+/* При наведении карточка немного поднимается */
+.theory-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Заголовок ступени */
+.theory-card h3 {
+    margin-bottom: 1rem;
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+}
+
+/* Текст описания ступени */
+.theory-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Отступ между несколькими абзацами внутри одной карточки */
+.theory-card p + p {
+    margin-top: 1rem;
+}
+
+/* Список пяти принципов внутри карточек «Яма» и «Нияма».
+   padding-left оставляет место для маркеров списка. */
+.theory-principles {
+    margin-top: 1rem;
+    padding-left: 1.25rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Расстояние между пунктами списка */
+.theory-principles li {
+    margin-bottom: 1rem;
+}
+
+/* У последнего пункта нижний отступ не нужен */
+.theory-principles li:last-child {
+    margin-bottom: 0;
+}
+
+/* Название принципа делаем темнее, чтобы оно выделялось на фоне текста */
+.theory-principles strong {
+    color: var(--text);
+}
+
+/* Итоговый абзац под всеми карточками */
+.theory-conclusion {
+    max-width: 760px;
+    margin: 2rem auto 0;
+    color: var(--muted);
+    line-height: 1.7;
+    text-align: center;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. Страница «Дыхание»
+   -------------------------------------------------------------------------- */
+
+/* Вся секция дыхания. flex центрирует содержимое по вертикали и горизонтали. */
+.breathing-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, var(--bg) 0%, #e0f2f1 100%);
+}
+
+/* Внутренний контейнер */
+.breathing-container {
+    max-width: 600px;
+    text-align: center;
+}
+
+/* Обёртка квадрата: квадратная область 200 на 200 пикселей.
+   position: relative нужен, чтобы текст внутри можно было поставить поверх. */
+.square-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 3rem;
+}
+
+/* Сам квадрат.
+   transform: scale(1) — обычный размер.
+   transition плавно меняет размер и цвет за 4 секунды. */
+.square {
+    width: 100px;
+    height: 100px;
+    background-color: var(--tiffany);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 206, 201, 0.3);
+    transform: scale(1);
+    transition: transform 4s ease-in-out, background-color 4s ease-in-out;
+}
+
+/* Класс expand добавляет JavaScript во время вдоха.
+   scale(2) увеличивает квадрат в 2 раза, не меняя его место в разметке. */
+.square.expand {
+    background-color: var(--primary);
+    transform: scale(2);
+}
+
+/* Текст фазы поверх квадрата.
+   Полупрозрачная плашка делает текст читаемым на любом фоне. */
+.timer-text {
+    position: absolute;
+    z-index: 10; /* текст поверх квадрата */
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    background-color: rgba(45, 52, 54, 0.55);
+    color: var(--surface);
+    font-size: 1.1rem;
+    font-weight: 600;
+    white-space: nowrap; /* текст не переносится на новую строку */
+}
+
+/* Подсказка под кнопкой */
+.breathing-instruction {
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Пояснительный блок под практикой */
+.breathing-info {
+    margin-top: 3rem;
+    padding: 2rem;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-left: 5px solid var(--tiffany);
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    text-align: left; /* внутри блока текст выравниваем по левому краю */
+}
+
+/* Заголовок пояснительного блока */
+.breathing-info h3 {
+    margin-bottom: 1rem;
+    color: var(--tiffany);
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+}
+
+/* Абзацы пояснительного блока */
+.breathing-info p {
+    margin-bottom: 1rem;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* Список внутри пояснительного блока */
+.breathing-info ul {
+    margin-bottom: 1rem;
+    margin-left: 1.5rem;
+    color: var(--muted);
+}
+
+.breathing-info li {
+    margin-bottom: 0.5rem;
+}
+
+.breathing-info strong {
+    color: var(--tiffany);
+}
+
+
+/* --------------------------------------------------------------------------
+   9. Страница «Практика»
+   -------------------------------------------------------------------------- */
+
+/* Сетка видеокарточек */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+/* Карточка видео.
+   padding: 0 — убираем внутренний отступ обычной карточки,
+   чтобы плеер занимал всю ширину. overflow: hidden обрезает края. */
+.video-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Контейнер вокруг iframe.
+   aspect-ratio: 16 / 9 задаёт пропорции: ширина 16 частей, высота 9 частей.
+   position: relative нужен для абсолютного позиционирования iframe внутри. */
+.video-card-player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #000000;
+}
+
+/* iframe растягивается на весь контейнер.
+   position: absolute + top/left/width/height прижимают его к краям. */
+.video-card-player iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Текстовое описание под плеером */
+.video-card-body {
+    padding: 1.5rem;
+}
+
+/* Заголовок видео */
+.video-card-body h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+/* Описание видео */
+.video-card-body p {
+    margin-bottom: 1rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* У ссылки на Rutube не нужен большой отступ сверху, как у ссылок на главной */
+.video-card-body a {
+    margin-top: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   10. Страница «Студии»
+   -------------------------------------------------------------------------- */
+
+/* Форма поиска: поле и кнопка в одной строке. */
+.studio-search {
+    display: flex;
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+/* Поле ввода города — это <input> внутри формы .studio-search */
+.studio-search input {
+    flex: 1; /* занимает всё свободное место в форме */
+    padding: 0.8rem 1.2rem;
+    border: 2px solid var(--tiffany);
+    border-radius: 50px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+}
+
+/* Кнопка «Найти» не переносится по словам */
+.studio-search button {
+    white-space: nowrap;
+}
+
+/* Строка статуса под формой. min-height не даёт странице «прыгать»,
+   когда текст появляется и исчезает. */
+.studio-status {
+    min-height: 1.5em;
+    margin: 0 auto 2rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Сетка карточек найденных студий */
+.studio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Адрес в карточке студии */
+.studio-grid p {
+    color: var(--muted);
+}
+
+
+/* --------------------------------------------------------------------------
+   11. Страница «Mindset»
+   -------------------------------------------------------------------------- */
+
+/* Блок с цитатой и кнопкой Pinterest */
+.mindset-cta {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Цитата. border-left рисует бирюзовую линию слева. */
+.mindset-quote {
+    margin-bottom: 2rem;
+    padding-left: 1rem;
+    border-left: 4px solid var(--tiffany);
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-style: italic;
+    text-align: left;
+}
+
+
+/* --------------------------------------------------------------------------
+   12. Адаптивность (телефоны и планшеты)
+
+   @media (max-width: 768px) означает:
+   «применяй эти правила, если ширина экрана 768px и меньше».
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+
+    /* Шапка: логотип и меню встают друг под другом */
+    .nav {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+
+    /* Пункты меню переносятся на несколько строк.
+       width: 100% не даёт меню выйти за правый край экрана. */
+    .nav-list {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    /* Уменьшаем большие отступы у секций */
+    .section,
+    .theory-section,
+    .breathing-section {
+        padding: 3rem 1rem;
+    }
+
+    /* Первый экран на телефоне */
+    .hero {
+        min-height: 80vh;
+        padding: 3rem 1rem;
+    }
+
+    /* Уменьшаем крупные заголовки */
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .section-title,
+    .page-title {
+        font-size: 2rem;
+    }
+
+    /* Сетки карточек на узком экране становятся одной колонкой */
+    .cards,
+    .video-grid,
+    .studio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Форма поиска: поле и кнопка друг под другом */
+    .studio-search {
+        flex-direction: column;
+    }
+
+    .studio-search button {
+        width: 100%;
+    }
+}

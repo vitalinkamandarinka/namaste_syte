@@ -1,0 +1,102 @@
+{# Страница «Практика».
+   Здесь четыре карточки с видеоуроками с Rutube. #}
+{% extends "base.html" %}
+
+{# Заголовок вкладки браузера #}
+{% block title %}Практика | NAMASTE{% endblock %}
+
+{% block content %}
+<!-- ==================== СТРАНИЦА «ПРАКТИКА» ==================== -->
+<section class="section">
+    <h2 class="section-title">Практика для начинающих</h2>
+
+    <!-- Вводный текст под заголовком -->
+    <p class="section-lead">
+        Видеоуроки с Rutube, которые помогут сделать первый шаг. Исключительно в ознакомительных целях. При наличии противопоказаний необходимо проконсультироваться с врачом.
+    </p>
+
+    <!-- video-grid — сетка карточек.
+         На широком экране они идут в ряд, на узком — друг под другом. -->
+    <div class="video-grid">
+
+        <!-- ==================== ВИДЕО 1 ==================== -->
+        <div class="card video-card">
+            <!-- Обёртка плеера. В CSS ей заданы пропорции 16:9. -->
+            <div class="video-card-player">
+                <!-- iframe — встроенное окно с видео.
+                     src — адрес ролика, allow — разрешения для плеера,
+                     allowfullscreen — разрешает открыть видео на весь экран. -->
+                <iframe
+                    src="https://rutube.ru/play/embed/6d3bcd931a440226390373a7af481356"
+                    title="Кружок Йоги: занятие для начинающих"
+                    allow="clipboard-write; autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Описание видео -->
+            <div class="video-card-body">
+                <h3>Кружок Йоги: простое занятие для начинающих</h3>
+                <p>Спокойное и мягкое занятие на 1.5 часа с базовыми асанами для тех, кто только начинает.</p>
+                <!-- target="_blank" откроет Rutube в новой вкладке -->
+                <a href="https://rutube.ru/video/6d3bcd931a440226390373a7af481356/" target="_blank" rel="noopener noreferrer">Смотреть на Rutube →</a>
+            </div>
+        </div>
+
+        <!-- ==================== ВИДЕО 2 ==================== -->
+        <div class="card video-card">
+            <div class="video-card-player">
+                <iframe
+                    src="https://rutube.ru/play/embed/4bf372814660abf0f5e2209eb122ba9a"
+                    title="Йога в кровати: 10 минут"
+                    allow="clipboard-write; autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-card-body">
+                <h3>Йога в кровати: мягкая зарядка на 10 минут</h3>
+                <p>Плавное пробуждение тела без стресса, идеально для самого начала дня.</p>
+                <a href="https://rutube.ru/video/4bf372814660abf0f5e2209eb122ba9a/" target="_blank" rel="noopener noreferrer">Смотреть на Rutube →</a>
+            </div>
+        </div>
+
+        <!-- ==================== ВИДЕО 3 ==================== -->
+        <div class="card video-card">
+            <div class="video-card-player">
+                <iframe
+                    src="https://rutube.ru/play/embed/3e8e75ff5f30e156abe317d1622c6eb5"
+                    title="Йога растяжка дома 25 минут"
+                    allow="clipboard-write; autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-card-body">
+                <h3>Йога-растяжка дома: 25 минут</h3>
+                <p>Мягкая хатха-йога для улучшения гибкости и снятия напряжения в спине и плечах.</p>
+                <a href="https://rutube.ru/video/3e8e75ff5f30e156abe317d1622c6eb5/" target="_blank" rel="noopener noreferrer">Смотреть на Rutube →</a>
+            </div>
+        </div>
+
+        <!-- ==================== ВИДЕО 4 ==================== -->
+        <div class="card video-card">
+            <div class="video-card-player">
+                <iframe
+                    src="https://rutube.ru/play/embed/f2e9c91a17b7f0a35cd6b133591666c6"
+                    title="Полная разминка для йоги"
+                    allow="clipboard-write; autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-card-body">
+                <h3>Полная разминка: дыхание, суставы и растяжка</h3>
+                <p>40-минутная безопасная подготовка тела к практике: пранаяма, разогрев и растяжка.</p>
+                <a href="https://rutube.ru/video/f2e9c91a17b7f0a35cd6b133591666c6/" target="_blank" rel="noopener noreferrer">Смотреть на Rutube →</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

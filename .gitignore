@@ -1,0 +1,10 @@
+# Служебные файлы Visual Studio
+.vs/
+
+# Кэш Python
+__pycache__/
+*.pyc
+
+# Виртуальные окружения
+.venv/
+venv/
